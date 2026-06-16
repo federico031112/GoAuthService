@@ -51,9 +51,9 @@ func main() {
 	env := &Env{db: db}
 	mux := http.NewServeMux()
 
-	mux.HandleFunc("POST /register", env.registerHandler)
-	mux.HandleFunc("POST /login", env.loginHandler)
-	mux.HandleFunc("POST /register/admin", env.adminRegisterHandler)
+	mux.HandleFunc("POST /api/register", env.registerHandler)
+	mux.HandleFunc("POST /api/login", env.loginHandler)
+	mux.HandleFunc("POST /api/register/admin", env.adminRegisterHandler)
 
 	fmt.Printf("Identity Service (HTTP) pronto sulla porta %s\n", Port)
 	log.Fatal(http.ListenAndServe(Port, mux))
